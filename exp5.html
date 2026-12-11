@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Course Enrollment Management</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: lightblue;
+            text-align: center;
+        }
+        h1 {
+            color: darkblue;
+        }
+        table {
+            margin: auto;
+            border-collapse: collapse;
+            width: 80%;
+            background-color: white;
+        }
+        th, td {
+            border: 1px solid black;
+            padding: 10px;
+        }
+        th {
+            background-color: lightgreen;
+        }
+        select {
+            padding: 8px;
+            margin: 10px;
+        }
+        .output {
+            background-color: white;
+            width: 80%;
+            margin: 20px auto;
+            padding: 15px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Online Course Enrollment Management System</h1>
+    <h3>Select Department</h3>
+    <select id="department" onchange="displayData()">
+        <option value="All">All Departments</option>
+        <option value="CSE">CSE</option>
+        <option value="IT">IT</option>
+    </select>
+    <div class="output">
+        <h3>Student Records</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Roll Number</th>
+                    <th>Course</th>
+                    <th>Department</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody id="studentData"></tbody>
+        </table>
+    </div>
+    <div class="output">
+        <h3>Course Details</h3>
+        <p id="students"></p>
+        <p id="courseStudents"></p>
+        <p id="total"></p>
+    </div>
+<script>
+    const enrollments = [
+        { studentName: "Arun", rollNumber: "101", courseName: "JavaScript", department: "CSE", status: "Enrolled" },
+        { studentName: "Priya", rollNumber: "102", courseName: "React JS", department: "CSE", status: "Enrolled" },
+        { studentName: "Kumar", rollNumber: "103", courseName: "JavaScript", department: "CSE", status: "Pending" },
+        { studentName: "Divya", rollNumber: "104", courseName: "Python", department: "IT", status: "Enrolled" },
+        { studentName: "Ravi", rollNumber: "105", courseName: "Python", department: "IT", status: "Enrolled" }
+    ];
+    function displayData() {
+                let dept = document.getElementById("department").value;
+        let filtered = enrollments.filter(function(student) {
+            return dept == "All" || student.department == dept;
+        })
+        let table = "";
+        filtered.forEach(function(student) {
+            table += "<tr>";
+            table += "<td>" + student.studentName + "</td>";
+            table += "<td>" + student.rollNumber + "</td>";
+            table += "<td>" + student.courseName + "</td>";
+            table += "<td>" + student.department + "</td>";
+            table += "<td>" + student.status + "</td>";
+            table += "</tr>";
+        });
+        document.getElementById("studentData").innerHTML = table;
+        let jsStudents = enrollments.filter(function(student) {
+            return student.courseName == "JavaScript";
+        }).map(function(student) {
+            return student.studentName;
+        });
+        let total = enrollments.filter(function(student) {
+            return student.courseName == "JavaScript";
+        }).reduce(function(count, student) {
+            if (student.status == "Enrolled") {
+                return count + 1;
+            }
+            return count;
+        }, 0);
+        document.getElementById("students").innerHTML =
+            "<b>Selected Department:</b> " + dept +
+            "<br><b>Students:</b> " +
+            filtered.map(function(student) {
+                return student.studentName;
+            }).join(", ");
+        document.getElementById("courseStudents").innerHTML =
+            "<b>JavaScript Students:</b> " + jsStudents.join(", ");
+
+        document.getElementById("total").innerHTML =
+            "<b>Total Enrolled in JavaScript:</b> " + total;
+    }
+    displayData();
+</script>
+
+</body>
+</html>
